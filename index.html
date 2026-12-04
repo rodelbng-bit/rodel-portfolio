@@ -337,6 +337,179 @@
   .foot-links a:hover{color:var(--signal); border-color:var(--signal);}
   .foot-links a.icon-link{border-bottom:0; padding-bottom:0; display:inline-flex; align-items:center;}
   .foot-note{font-size:12px; color:#6B7488;}
+  /* ================= INTERACTIVE DEMO ================= */
+  section[id]{scroll-margin-top:88px;}
+  .demo-tabs{display:flex; gap:8px; margin:4px 0 22px; flex-wrap:wrap;}
+  .demo-tab{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; padding:10px 16px;
+    border-radius:999px; border:1px solid var(--paper-line); background:#fff; color:var(--muted-on-paper);
+    cursor:pointer; transition:background .18s, border-color .18s, color .18s;}
+  .demo-tab:hover{border-color:#C9C4B4; color:var(--text-on-paper);}
+  .demo-tab.is-on{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .demo-panel{display:none;}
+  .demo-panel.is-on{display:block;}
+
+  .room-steps{list-style:none; display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px; padding:0;}
+  .room-steps li{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted-on-paper);
+    background:#fff; border:1px solid var(--paper-line); padding:8px 12px; border-radius:10px;}
+  .room-steps b{display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center;
+    border-radius:50%; background:var(--signal); color:#fff; font-size:11px; font-family:'Space Grotesk',sans-serif;}
+
+  .room-grid{display:grid; grid-template-columns:1.4fr .85fr; gap:20px; align-items:start;}
+  @media (max-width:860px){.room-grid{grid-template-columns:1fr;}}
+
+  .room-stage{background:#fff; border:1px solid var(--paper-line); border-radius:16px; padding:12px;}
+
+  .tr-room{position:relative; aspect-ratio:16/10; border-radius:10px; overflow:hidden;
+    background:var(--wall); transition:background .5s ease; isolation:isolate;}
+  .tr-room::before{content:""; position:absolute; left:0; right:0; bottom:0; height:34%;
+    background:var(--floor); transition:background .5s ease; z-index:0;}
+  .tr-wall{position:absolute; inset:0 0 34% 0; background:var(--wall);
+    background-image:linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.06));
+    transition:background-color .5s ease; z-index:0;}
+
+  .tr-window{position:absolute; left:7%; top:12%; width:23%; height:38%; background:#CFE0EE;
+    border:6px solid rgba(255,255,255,.82); border-radius:3px; z-index:1;
+    box-shadow:0 10px 26px rgba(0,0,0,.10) inset;}
+  .tr-window i{position:absolute; top:0; bottom:0; width:2px; background:rgba(255,255,255,.85);}
+  .tr-window i:first-child{left:50%;}
+  .tr-window i:last-child{top:50%; bottom:auto; left:0; right:0; width:auto; height:2px;}
+
+  .tr-art{position:absolute; right:13%; top:11%; width:19%; height:26%; z-index:1;
+    background:linear-gradient(135deg,var(--art1) 0 38%, var(--art2) 38% 69%, var(--art3) 69% 100%);
+    border:6px solid #fff; border-radius:2px; box-shadow:0 8px 18px rgba(0,0,0,.16);
+    transition:background .5s ease;}
+
+  .tr-rug{position:absolute; left:14%; bottom:3%; width:72%; height:19%; z-index:1;
+    background:rgba(0,0,0,.07); border-radius:50%/30%;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); transition:background .5s ease;}
+
+  .tr-sofa{position:absolute; left:19%; bottom:20%; width:47%; height:23%; z-index:3;
+    background:linear-gradient(180deg, var(--sofa), var(--sofa2));
+    border-radius:14px 14px 8px 8px; transition:background .5s ease;
+    box-shadow:0 14px 26px rgba(0,0,0,.20), inset 0 -8px 14px rgba(0,0,0,.12);}
+  .tr-sofa::before,.tr-sofa::after{content:""; position:absolute; bottom:0; width:8%; height:56%;
+    background:linear-gradient(180deg, var(--sofa), var(--sofa2)); border-radius:7px;}
+  .tr-sofa::before{left:-3%;}
+  .tr-sofa::after{right:-3%;}
+  .tr-sofa .tr-base{position:absolute; left:10%; right:10%; bottom:-9px; height:9px;
+    background:linear-gradient(90deg, var(--wood) 0 5%, transparent 5% 95%, var(--wood) 95% 100%);
+    border-radius:2px;}
+  .tr-cush{position:absolute; width:23%; height:54%; bottom:9%; border-radius:8px;
+    box-shadow:inset 0 -4px 10px rgba(0,0,0,.10); transition:background .5s ease;}
+  .tr-cush.c1{left:11%; background:var(--c1); transform:rotate(-4deg);}
+  .tr-cush.c2{right:11%; background:var(--c2); transform:rotate(3deg);}
+
+  .tr-table{position:absolute; left:42%; bottom:12%; width:22%; height:6.5%; z-index:4;
+    background:var(--wood); border-radius:5px; transition:background .5s ease;
+    box-shadow:0 8px 16px rgba(0,0,0,.24);}
+  .tr-table::before,.tr-table::after{content:""; position:absolute; bottom:-12px; width:4px; height:13px;
+    background:var(--metal); opacity:.7;}
+  .tr-table::before{left:12%;}
+  .tr-table::after{right:12%;}
+
+  .tr-lamp{position:absolute; right:7%; bottom:19%; width:10%; height:36%; z-index:2;}
+  .tr-shade{position:absolute; left:0; right:0; top:0; height:26%;
+    background:var(--metal); clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);
+    transition:background .5s ease; opacity:.92;}
+  .tr-post{position:absolute; left:calc(50% - 1.5px); top:26%; bottom:0; width:3px;
+    background:var(--metal); opacity:.85;}
+
+  .tr-plant{position:absolute; left:5%; bottom:16%; width:11%; height:30%; z-index:2;}
+  .tr-plant i{position:absolute; display:block; background:var(--leaf); border-radius:52% 48% 42% 58%;
+    opacity:.95; transition:background .5s ease;}
+  .tr-plant .p1{left:-4%; bottom:44%; width:70%; height:46%; transform:rotate(-22deg);}
+  .tr-plant .p2{left:32%; bottom:52%; width:66%; height:42%; transform:rotate(20deg);}
+  .tr-plant .p3{left:16%; bottom:32%; width:58%; height:38%; transform:rotate(2deg);}
+  .tr-plant::after{content:""; position:absolute; left:22%; bottom:0; width:56%; height:30%;
+    background:var(--pot); border-radius:3px 3px 7px 7px; z-index:2; transition:background .5s ease;}
+
+  .tr-badge{position:absolute; left:10px; bottom:10px; z-index:6; font-family:'JetBrains Mono',monospace;
+    font-size:9.5px; letter-spacing:.04em; padding:4px 8px; border-radius:999px;
+    background:rgba(16,21,31,.62); color:#E9ECF2; backdrop-filter:blur(4px);}
+
+  .theme-abstract{--wall:#EDE8DE; --wall2:#DED5C4; --floor:#CFC0A9; --sofa:#E7E1D6; --sofa2:#CDC3B1;
+    --c1:#2F5D8A; --c2:#E8523A; --wood:#8A5A3B; --metal:#2A3346; --leaf:#6E8A5E; --pot:#B4685A;
+    --rug:#D9CBB2; --art1:#2F5D8A; --art2:#E8523A; --art3:#D9A441;}
+  .theme-natural{--wall:#EAE3D4; --wall2:#DCD2BE; --floor:#C09765; --sofa:#AFB89C; --sofa2:#93A07F;
+    --c1:#E6DCC6; --c2:#7C8B69; --wood:#A9763F; --metal:#6B5B45; --leaf:#5F7A50; --pot:#9C6B4A;
+    --rug:#D6C3A5; --art1:#7C8B69; --art2:#D8CBB3; --art3:#B98A4D;}
+  .theme-classic{--wall:#1E3A33; --wall2:#162C27; --floor:#5E4130; --sofa:#7E2A33; --sofa2:#5F1E26;
+    --c1:#C9A227; --c2:#E4D7B8; --wood:#4A2E20; --metal:#C9A227; --leaf:#3F5C46; --pot:#8A6A3B;
+    --rug:#6D4B36; --art1:#C9A227; --art2:#E4D7B8; --art3:#7E2A33;}
+  .theme-urban{--wall:#6C7176; --wall2:#5A5F64; --floor:#3C4045; --sofa:#2B2F34; --sofa2:#1F2327;
+    --c1:#8A8F94; --c2:#B9BEC3; --wood:#4A3B33; --metal:#15181B; --leaf:#4E6B57; --pot:#4A4E52;
+    --rug:#4A4E52; --art1:#B9BEC3; --art2:#3C4045; --art3:#8A8F94;}
+
+  .room-toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .style-pill{font-family:'Space Grotesk',sans-serif; font-size:12.5px; font-weight:600; padding:8px 14px;
+    border-radius:999px; border:1px solid var(--paper-line); background:#fff; color:var(--muted-on-paper);
+    cursor:pointer; transition:.18s;}
+  .style-pill:hover{color:var(--text-on-paper); border-color:#C9C4B4;}
+  .style-pill.is-on{background:var(--signal); border-color:var(--signal); color:#fff;}
+  .style-pill-ghost{margin-left:auto; border-style:dashed;}
+
+  .room-side{background:#fff; border:1px solid var(--paper-line); border-radius:16px; padding:18px;}
+  .room-side-head{display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; padding-bottom:10px;
+    border-bottom:1px solid var(--paper-line);}
+  .room-side-head .mono{font-size:11px; color:var(--muted-on-paper); font-weight:400;}
+  .shop-list{list-style:none; margin:0; padding:6px 0 0;}
+  .shop-list li{display:flex; justify-content:space-between; gap:12px; padding:9px 0;
+    border-bottom:1px dashed var(--paper-line); font-size:13.5px; animation:shopIn .28s ease both;}
+  .shop-list li span:last-child{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--signal-dim);}
+  .shop-list li.scanning span:last-child{color:var(--coral);}
+  @keyframes shopIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+  .shop-total{display:flex; justify-content:space-between; align-items:baseline; padding-top:14px;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;}
+  .shop-total b{font-size:20px; color:var(--ink);}
+  .room-note{margin:12px 0 0; font-size:12px; color:var(--muted-on-paper); line-height:1.5;}
+
+  /* ---------- automations ---------- */
+  .auto-pick{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .auto-btn{display:inline-flex; align-items:center; gap:8px; font-family:'Space Grotesk',sans-serif;
+    font-size:13px; font-weight:600; padding:9px 14px; border-radius:10px; border:1px solid var(--paper-line);
+    background:#fff; color:var(--muted-on-paper); cursor:pointer; transition:.18s; text-align:left;}
+  .auto-btn:hover{color:var(--text-on-paper); border-color:#C9C4B4;}
+  .auto-btn.is-on{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .auto-ico{font-size:10px; color:var(--signal);}
+  .auto-btn.is-on .auto-ico{color:#5BE3AE;}
+
+  .auto-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:20px; align-items:stretch;}
+  @media (max-width:860px){.auto-grid{grid-template-columns:1fr;}}
+
+  .auto-stage{background:#fff; border:1px solid var(--paper-line); border-radius:16px; padding:20px 20px 16px;}
+  .flow{position:relative; padding-left:2px;}
+  .flow::before{content:""; position:absolute; left:14px; top:16px; bottom:16px; width:2px;
+    background:var(--paper-line);}
+  .flow-node{position:relative; display:flex; gap:12px; padding:7px 0; opacity:.6;
+    transition:opacity .3s ease;}
+  .flow-node .dot{position:relative; z-index:1; flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    background:var(--paper); border:1px solid var(--paper-line); display:flex; align-items:center;
+    justify-content:center; font-size:11px; color:var(--muted-on-paper); transition:.3s;}
+  .flow-node .txt{padding-top:2px;}
+  .flow-node .t{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13.5px; line-height:1.25;}
+  .flow-node .s{font-size:12px; color:var(--muted-on-paper); line-height:1.4;}
+  .flow-node.is-live{opacity:1;}
+  .flow-node.is-live .dot{background:var(--signal); border-color:var(--signal); color:#fff;
+    box-shadow:0 0 0 6px rgba(34,166,122,.14);}
+  .flow-node.is-done{opacity:.95;}
+  .flow-node.is-done .dot{background:#fff; border-color:var(--signal); color:var(--signal-dim);}
+
+  .auto-run{display:flex; align-items:center; gap:12px; margin-top:16px; padding-top:14px;
+    border-top:1px solid var(--paper-line); flex-wrap:wrap;}
+  .btn-run{border:0; font-size:13.5px; padding:11px 18px;}
+  .btn-run[disabled]{opacity:.55; cursor:progress;}
+  .run-status{font-size:11px; color:var(--muted-on-paper); letter-spacing:.03em;}
+
+  .auto-log{background:var(--ink); border-radius:16px; padding:16px 16px 12px; display:flex;
+    flex-direction:column; min-height:100%;}
+  .auto-log-head{display:flex; justify-content:space-between; align-items:baseline; color:var(--text-on-ink);
+    font-family:'Space Grotesk',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.02em;}
+  .auto-log-head .mono{font-size:10.5px; color:var(--muted-on-ink); font-weight:400;}
+  .auto-log pre{margin:12px 0 0; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.75;
+    color:#B7E4CF; white-space:pre-wrap; overflow:auto; max-height:330px; flex:1;}
+  .auto-log pre .ts{color:var(--muted-on-ink);}
+
 </style>
 </head>
 <body>
@@ -346,6 +519,7 @@
     <div class="nav-name">RODEL C. BANTOG<small>GHL SPECIALIST</small></div>
     <ul class="nav-links">
       <li><a href="#work">Case studies</a></li>
+      <li><a href="#demo">Live demo</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -371,11 +545,11 @@
     <div class="counters">
       <div class="counter">
         <div class="counter-num">5</div>
-        <div class="counter-label">Courses migrated from Skool into a GHL membership portal</div>
+        <div class="counter-label">Courses migrated from Skool into a GHL membership portal, plus 4 paid products moved to GHL checkout</div>
       </div>
       <div class="counter">
-        <div class="counter-num">240+</div>
-        <div class="counter-label">Blog posts moved from Wix to GHL and scheduled via the GHL API</div>
+        <div class="counter-num">252</div>
+        <div class="counter-label">Wix posts rebuilt in the GHL blog through the API, with 249 queued to publish into 2029</div>
       </div>
       <div class="counter">
         <div class="counter-num">4</div>
@@ -394,7 +568,7 @@
     <div class="sec-head">
       <div class="sec-eyebrow">Case studies</div>
       <h2>GHL builds running live for real clients</h2>
-      <p>Each one covers the client's problem, what I built in GoHighLevel, and the result.</p>
+      <p>Each one covers the client's problem, what I built in GoHighLevel, and the result. The figures below come from the live sites and accounts, checked on 4 December 2026.</p>
     </div>
 
     <div class="cases">
@@ -404,19 +578,20 @@
         <h3>Skool → GoHighLevel academy migration</h3>
         <div class="case-row">
           <div class="case-k">Problem</div>
-          <p>The academy's courses, payments and community call ran on Skool, separate from the business's CRM.</p>
+          <p>The academy's courses, payments, shop and weekly live call ran on Skool and a separate store — disconnected from the business's CRM.</p>
         </div>
         <div class="case-row">
           <div class="case-k">What I built</div>
           <ul>
-            <li>5 courses with downloadable workbooks, plus a members-only video course</li>
-            <li>Monthly subscription and lifetime purchase offers</li>
-            <li>A workflow that grants course access automatically after payment</li>
-            <li>A recurring weekly Live Q&amp;A inside the GHL course portal</li>
+            <li>5 courses moved into GHL memberships: downloadable workbooks, members-only video, and a recurring weekly Live Q&amp;A inside the portal</li>
+            <li>A monthly offer at $97/month alongside a lifetime purchase option</li>
+            <li>A workflow that grants course access automatically once the Stripe payment clears</li>
+            <li>The shop rebuilt on GHL checkout: CSA Forms $200, one-hour coaching $100 (list price $500), the 30-day CSA Online programme $347 and the $497 in-person Boot Camp — plus a free 15-minute discovery call</li>
           </ul>
         </div>
-        <div class="case-out"><b>Result:</b> the whole academy (content, payments, access and live calls) now runs inside one GHL account.</div>
-        <div class="chips"><span class="chip">Memberships</span><span class="chip">Courses</span><span class="chip">Stripe</span><span class="chip">Workflows</span></div>
+        <div class="case-out"><b>Result:</b> content, payments, access and live calls now run inside one GHL account, and every buyer is a tagged contact in the same CRM.</div>
+        <div class="chips"><span class="chip">Memberships</span><span class="chip">Courses</span><span class="chip">Stripe</span><span class="chip">Checkout</span><span class="chip">Workflows</span></div>
+        <a class="case-link" href="https://mackmaidsacademy.com" target="_blank" rel="noopener">Visit the live site ↗</a>
       </article>
 
       <article class="case">
@@ -424,17 +599,17 @@
         <h3>$10 Startup Guide funnel with live checkout</h3>
         <div class="case-row">
           <div class="case-k">Problem</div>
-          <p>A low-ticket guide needed a way to sell itself and deliver itself, without anyone doing it by hand.</p>
+          <p>A low-ticket guide needed to sell itself and deliver itself, without anyone sending files by hand.</p>
         </div>
         <div class="case-row">
           <div class="case-k">What I built</div>
           <ul>
-            <li>Landing page and GHL order form</li>
-            <li>Live Stripe checkout</li>
-            <li>Workflow that tags the buyer and emails the PDF right after purchase</li>
+            <li>Landing page and a GHL order form with a live Stripe checkout</li>
+            <li>A workflow that tags the buyer, emails the PDF the moment payment clears and starts the follow-up sequence</li>
+            <li>Test payments run through the live checkout before handover, including a failed-card path</li>
           </ul>
         </div>
-        <div class="case-out"><b>Result:</b> visitors move from landing page to payment to delivery with no manual steps, and every buyer is tagged in the CRM.</div>
+        <div class="case-out"><b>Result:</b> a visitor can go from landing page to payment to a delivered PDF in under two minutes, with no manual steps and no untagged buyers.</div>
         <div class="chips"><span class="chip">Funnels</span><span class="chip">Order forms</span><span class="chip">Stripe</span><span class="chip">Tagging</span></div>
       </article>
 
@@ -443,79 +618,171 @@
         <h3>TikTok comment &amp; DM keyword automation</h3>
         <div class="case-row">
           <div class="case-k">Problem</div>
-          <p>Interested people were commenting and messaging on TikTok, and replies depended on someone noticing in time.</p>
+          <p>People were commenting and messaging on TikTok at night and on weekends, and replies depended on someone noticing in time.</p>
         </div>
         <div class="case-row">
           <div class="case-k">What I built</div>
           <ul>
-            <li>Comments mentioning "cleaning" tag the contact in GHL and alert the team</li>
-            <li>Matching DMs get an instant reply with the booking link</li>
+            <li>Comments mentioning "cleaning" create or update the contact in GHL, apply a tag and alert the team</li>
+            <li>Matching DMs get an instant reply carrying the booking link</li>
+            <li>Each conversation lands in the same pipeline as the website leads, so follow-up is not split across two tools</li>
           </ul>
         </div>
-        <div class="case-out"><b>Result:</b> social interest flows straight into the CRM, and every matching DM gets a booking link instantly.</div>
+        <div class="case-out"><b>Result:</b> social interest reaches the CRM without someone copying names across by hand, and no matching DM waits overnight for a reply.</div>
         <div class="chips"><span class="chip">Social → CRM</span><span class="chip">Keyword triggers</span><span class="chip">Notifications</span></div>
       </article>
 
       <article class="case">
         <div class="case-client">Mack Maids · Content operations</div>
-        <h3>240+ blog posts migrated from Wix via the GHL API</h3>
+        <h3>252 Wix posts rebuilt in the GHL blog through the API</h3>
         <div class="case-row">
           <div class="case-k">Problem</div>
-          <p>Years of blog content sat on Wix after the website moved to GoHighLevel.</p>
+          <p>Nine years of blog content sat on Wix after the website moved to GoHighLevel, and publishing had stopped.</p>
         </div>
         <div class="case-row">
           <div class="case-k">What I built</div>
           <ul>
-            <li>Moved 240+ posts into the GHL blog</li>
-            <li>Used the GHL API to organise them and schedule publishing through 2027</li>
+            <li>Exported all 252 posts from Wix and rebuilt them in the GHL blog through the API, keeping titles, categories, images and publish dates</li>
+            <li>Queued 249 of them on a publishing schedule that runs to February 2029</li>
+            <li>Redirected 242 old <code>/single-post/</code> URLs to the new <code>/post/</code> paths, so old links and search results still land on the right page</li>
+            <li>Re-crawled the sitemap afterwards: 248 posts are live on the GHL blog today, out of 275 indexed URLs</li>
           </ul>
         </div>
-        <div class="case-out"><b>Result:</b> the blog lives in GHL, with a publishing calendar already scheduled through 2027.</div>
-        <div class="chips"><span class="chip">GHL API</span><span class="chip">Migration</span><span class="chip">Blog</span></div>
+        <div class="case-out"><b>Result:</b> the blog kept its history and its links, and there are posts already scheduled well into 2029 — nobody has to write one to keep the site alive.</div>
+        <div class="chips"><span class="chip">GHL API</span><span class="chip">Migration</span><span class="chip">Redirects</span><span class="chip">Blog</span></div>
+        <a class="case-link" href="https://www.mackmaids.biz/blog" target="_blank" rel="noopener">See the live blog ↗</a>
       </article>
 
       <article class="case">
         <div class="case-client">Mack Maids Academy · Website</div>
-        <h3>mackmaidsacademy.com rebuilt in GHL</h3>
+        <h3>mackmaidsacademy.com rebuilt in GHL, on the same domain</h3>
         <div class="case-row">
           <div class="case-k">Problem</div>
-          <p>The academy website had to move onto GoHighLevel without changing its domain.</p>
+          <p>The academy website, shop and course portal lived on three different platforms, and the site had to move onto GoHighLevel without changing its domain.</p>
         </div>
         <div class="case-row">
           <div class="case-k">What I built</div>
           <ul>
-            <li>Rebuilt the site page by page in GHL's native website builder</li>
-            <li>Switched it live on the existing domain</li>
+            <li>Seven pages rebuilt in GHL's native website builder: home, coaching, shop, about, contact, privacy and terms</li>
+            <li>Shop pages wired to GHL products and checkout, so a "View Product" click lands on the real buying page</li>
+            <li>The GHL booking calendar embedded on the coaching page, and the inquiry form with its own confirmation page</li>
+            <li>Page titles, descriptions and canonical URLs set per page, then the domain switched over</li>
           </ul>
         </div>
-        <div class="case-out"><b>Result:</b> the website, funnels and course portal now all run on one platform.</div>
-        <div class="chips"><span class="chip">Websites</span><span class="chip">Domains</span></div>
+        <div class="case-out"><b>Result:</b> website, shop, booking and course portal now run on one platform on one domain — there is no separate hosting bill and no second login.</div>
+        <div class="chips"><span class="chip">Websites</span><span class="chip">Domains</span><span class="chip">Booking</span><span class="chip">Forms</span><span class="chip">SEO</span></div>
         <a class="case-link" href="https://mackmaidsacademy.com" target="_blank" rel="noopener">Visit the live site ↗</a>
       </article>
 
       <article class="case">
         <div class="case-client">Throneside Assets · UK property investment</div>
-        <h3>Property deals page with reservation automation</h3>
+        <h3>Deals page, reservation workflow and a £497/month membership</h3>
         <div class="case-row">
           <div class="case-k">Problem</div>
-          <p>Property listings had to show live availability, and investors needed paid membership access.</p>
+          <p>Listings had to show live availability, investors needed paid membership access, and the team was changing listing status by hand after every reservation.</p>
         </div>
         <div class="case-row">
           <div class="case-k">What I built</div>
           <ul>
-            <li>A deals page with form-triggered workflows that switch listings from <b>Available → Reserved</b></li>
-            <li>CRM pipelines, lead stages and workflow automations</li>
-            <li>Stripe-integrated membership system</li>
-            <li>An interactive theme room that previews a property in Abstract, Natural, Classy or Urban style</li>
+            <li>A deals page where submitting the reservation form starts a GHL workflow that flips the listing from <b>Available → Reserved</b>, tags the contact and notifies the team</li>
+            <li>GHL pipelines, lead stages and custom fields for every investor and partner conversation</li>
+            <li>Membership at £497/month (£4,970/year) with accounts, gated deals and a members area</li>
+            <li>A Theme Room where members preview a property in Abstract, Natural, Classic or Urban style, with live cheapest-price lookups and a photo-to-redesign option</li>
+            <li>The site's contact form posts into GHL's Contacts API, so existing workflows keep firing; "book a call" links to a GHL calendar</li>
           </ul>
         </div>
-        <div class="case-out"><b>Result:</b> listing status updates automatically when a reservation comes in, and every lead and member is tracked in GHL pipelines.</div>
-        <div class="chips"><span class="chip">Pipelines</span><span class="chip">Form triggers</span><span class="chip">Memberships</span><span class="chip">Stripe</span></div>
+        <div class="case-out"><b>Result:</b> reservations update the board themselves, members pay and get access without manual checks, and every lead and partner sits in a pipeline.</div>
+        <div class="chips"><span class="chip">Pipelines</span><span class="chip">Form triggers</span><span class="chip">Memberships</span><span class="chip">Payments</span><span class="chip">Contacts API</span></div>
+        <div class="case-out" style="margin-top:14px;"><b>Note:</b> the client took the site offline when the engagement ended in November 2026 and the domain now shows a parking page, so this one is described rather than linked. I can walk through the build on a call.</div>
       </article>
 
     </div>
   </div>
 </section>
+
+<section id="demo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Interactive demo</div>
+      <h2>Two builds, working — click through them</h2>
+      <p>Rebuilt with sample data so you can try them without a login: the Theme Room a member unlocks after a reservation, and the Mack Maids automations that handle the lead flow.</p>
+    </div>
+
+    <div class="demo-tabs" role="tablist" aria-label="Demo picker">
+      <button class="demo-tab is-on" data-panel="room" role="tab" aria-selected="true" aria-controls="panel-room">Theme Room</button>
+      <button class="demo-tab" data-panel="auto" role="tab" aria-selected="false" aria-controls="panel-auto">Mack Maids automations</button>
+    </div>
+
+    <!-- ============ THEME ROOM ============ -->
+    <div class="demo-panel is-on" id="panel-room" role="tabpanel">
+      <ol class="room-steps">
+        <li><b>1</b> Member reserves a deal</li>
+        <li><b>2</b> Admin marks it Unavailable, so the reservation is confirmed</li>
+        <li><b>3</b> Theme Room unlocks for that deal</li>
+      </ol>
+
+      <div class="room-grid">
+        <div class="room-stage">
+          <div class="tr-room theme-abstract" id="trRoom" aria-label="Sample room render">
+            <div class="tr-wall"></div>
+            <div class="tr-window"><i></i><i></i></div>
+            <div class="tr-art"></div>
+            <div class="tr-rug"></div>
+            <div class="tr-plant"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+            <div class="tr-sofa"><span class="tr-cush c1"></span><span class="tr-cush c2"></span><span class="tr-base"></span></div>
+            <div class="tr-table"></div>
+            <div class="tr-lamp"><span class="tr-shade"></span><span class="tr-post"></span></div>
+            <div class="tr-badge">Theme Room · sample render</div>
+          </div>
+
+          <div class="room-toolbar">
+            <button class="style-pill is-on" data-theme="abstract">Abstract</button>
+            <button class="style-pill" data-theme="natural">Natural</button>
+            <button class="style-pill" data-theme="classic">Classic</button>
+            <button class="style-pill" data-theme="urban">Urban</button>
+            <button class="style-pill style-pill-ghost" id="trRefresh">↻ Re-price</button>
+          </div>
+        </div>
+
+        <div class="room-side">
+          <div class="room-side-head">
+            <span>Shopping list</span>
+            <span class="mono" id="trCount">4 items</span>
+          </div>
+          <ul class="shop-list" id="trList"></ul>
+          <div class="shop-total"><span>Cheapest total</span><b id="trTotal">£0</b></div>
+          <p class="room-note">Each line is priced at the cheapest retailer found for that item — in the live build that is a shopping lookup per item. Here the prices are fixed samples.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ AUTOMATIONS ============ -->
+    <div class="demo-panel" id="panel-auto" role="tabpanel" hidden>
+      <div class="auto-pick" role="group" aria-label="Workflow">
+        <button class="auto-btn is-on" data-flow="tiktok"><span class="auto-ico">▶</span> TikTok comment → CRM</button>
+        <button class="auto-btn" data-flow="reserve"><span class="auto-ico">◆</span> Reservation → Reserved</button>
+        <button class="auto-btn" data-flow="purchase"><span class="auto-ico">●</span> Payment → course access</button>
+        <button class="auto-btn" data-flow="blog"><span class="auto-ico">▤</span> 252 posts → scheduled</button>
+      </div>
+
+      <div class="auto-grid">
+        <div class="auto-stage">
+          <div class="flow" id="flowNodes"></div>
+          <div class="auto-run">
+            <button class="btn btn-solid btn-run" id="runFlow">Run the workflow</button>
+            <span class="mono run-status" id="runStatus">idle</span>
+          </div>
+        </div>
+
+        <div class="auto-log">
+          <div class="auto-log-head"><span>Execution log</span><span class="mono" id="logCount">0 steps</span></div>
+          <pre id="flowLog">Press run to watch the trigger fire.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section id="services" class="on-ink">
   <div class="wrap">
@@ -629,7 +896,7 @@
       <div class="role role-ghl">
         <div class="role-head">
           <span class="role-title">Social Media Manager / GHL Specialist</span>
-          <span class="role-dates">05/2026 – Present</span>
+          <span class="role-dates">05/2026 – 11/2026</span>
           <span class="role-badge">GHL</span>
         </div>
         <div class="role-org"><b>Mack Maids / Mack Maids Academy</b> · Remote</div>
@@ -637,7 +904,7 @@
           <li>Build, maintain and optimise GoHighLevel websites and landing pages, including the page-by-page rebuild of mackmaidsacademy.com</li>
           <li>Migrated the academy from Skool to GHL: 5 courses, workbooks, members-only video, monthly and lifetime offers, and access granted on payment</li>
           <li>Built the $10 Startup Guide funnel with live Stripe checkout, purchase tagging and automatic PDF delivery</li>
-          <li>Built TikTok comment and DM keyword automations; moved 240+ Wix blog posts into GHL using the GHL API</li>
+          <li>Built TikTok comment and DM keyword automations; moved 252 Wix blog posts into GHL using the GHL API and scheduled them into 2029</li>
           <li>Plan and publish Facebook, Instagram and TikTok content, and monitor paid social and analytics</li>
         </ul>
       </div>
@@ -645,7 +912,7 @@
       <div class="role">
         <div class="role-head">
           <span class="role-title">Social Media Manager</span>
-          <span class="role-dates">08/2026 – Present</span>
+          <span class="role-dates">08/2026 – 11/2026</span>
         </div>
         <div class="role-org"><b>Throneside Assets</b> · UK Property Investment Platform</div>
         <ul>
@@ -662,7 +929,7 @@
         </div>
         <div class="role-org"><b>Throneside Assets</b> · UK Property Investment Platform</div>
         <ul>
-          <li>Configured GHL CRM pipelines, lead stages, workflow automations and Stripe-integrated memberships</li>
+          <li>Configured GHL CRM pipelines, lead stages, workflow automations and a £497/month membership</li>
           <li>Built the property deals page with form-triggered Available → Reserved workflows, plus the interactive theme room</li>
           <li>Sourced and contacted UK letting agents and property sourcers, tracking partner conversations in a pipeline</li>
         </ul>
@@ -819,7 +1086,7 @@
   <div class="wrap">
     <div class="contact-box">
       <div>
-        <div class="sec-eyebrow" style="color:var(--signal);">Available for new GHL projects</div>
+        <div class="sec-eyebrow" style="color:var(--signal);">Available immediately · no notice period</div>
         <h2>Need a GHL build that works from day one?</h2>
         <p>Tell me what you're selling and where your leads come from. I'll reply with how I'd set it up in GHL. Based in Angat, Bulacan, Philippines, and I work US, UK and AU hours.</p>
       </div>
@@ -845,6 +1112,277 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- tabs ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll(".demo-tab"));
+  var panels = { room: document.getElementById("panel-room"), auto: document.getElementById("panel-auto") };
+
+  function showPanel(name) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-panel") === name;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function (k) {
+      var on = k === name;
+      panels[k].classList.toggle("is-on", on);
+      if (on) { panels[k].removeAttribute("hidden"); } else { panels[k].setAttribute("hidden", ""); }
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { showPanel(t.getAttribute("data-panel")); });
+  });
+
+  /* ---------------- theme room ---------------- */
+  var ROOMS = {
+    abstract: {
+      items: [["Bouclé accent chair", 189], ["Walnut coffee table", 259], ["Kandinsky-print cushion", 24], ["Abstract canvas, framed", 42]]
+    },
+    natural: {
+      items: [["Linen three-seat sofa", 749], ["Rattan side table", 89], ["Jute rug, 160x230", 59], ["Fiddle-leaf fig, 120cm", 39]]
+    },
+    classic: {
+      items: [["Wingback armchair", 429], ["Mahogany coffee table", 899], ["Velvet cushion, gold", 29], ["Brass floor lamp", 119]]
+    },
+    urban: {
+      items: [["Leather sofa, charcoal", 1099], ["Concrete side table", 129], ["Steel floor lamp", 79], ["Monochrome framed print", 35]]
+    }
+  };
+
+  var room = document.getElementById("trRoom");
+  var list = document.getElementById("trList");
+  var totalEl = document.getElementById("trTotal");
+  var countEl = document.getElementById("trCount");
+  var pills = [].slice.call(document.querySelectorAll(".style-pill[data-theme]"));
+  var current = "abstract";
+  var fmt = function (n) { return "£" + n.toLocaleString("en-GB"); };
+
+  function renderRoom(theme, animate) {
+    var items = ROOMS[theme].items;
+    list.innerHTML = "";
+    items.forEach(function (it, i) {
+      var li = document.createElement("li");
+      li.style.animationDelay = (i * 60) + "ms";
+      var a = document.createElement("span");
+      a.textContent = it[0];
+      var b = document.createElement("span");
+      b.textContent = animate ? fmt(0) : fmt(it[1]);
+      li.appendChild(a); li.appendChild(b);
+      list.appendChild(li);
+    });
+    countEl.textContent = items.length + " items";
+
+    var total = items.reduce(function (s, it) { return s + it[1]; }, 0);
+    if (!animate) { totalEl.textContent = fmt(total); return; }
+
+    /* count the prices up, like a live lookup coming back */
+    var rows = [].slice.call(list.children);
+    var start = null;
+    var dur = 620;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      rows.forEach(function (row, i) {
+        row.lastChild.textContent = fmt(Math.round(items[i][1] * e));
+      });
+      totalEl.textContent = fmt(Math.round(total * e));
+      if (p < 1) { requestAnimationFrame(tick); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () {
+      current = p.getAttribute("data-theme");
+      pills.forEach(function (x) { x.classList.toggle("is-on", x === p); });
+      room.className = "tr-room theme-" + current;
+      renderRoom(current, true);
+    });
+  });
+
+  var refresh = document.getElementById("trRefresh");
+  if (refresh) {
+    refresh.addEventListener("click", function () {
+      [].slice.call(list.children).forEach(function (li) { li.classList.add("scanning"); });
+      renderRoom(current, true);
+      setTimeout(function () {
+        [].slice.call(list.children).forEach(function (li) { li.classList.remove("scanning"); });
+      }, 700);
+    });
+  }
+
+  renderRoom("abstract", false);
+
+  /* ---------------- automations ---------------- */
+  var FLOWS = {
+    tiktok: {
+      nodes: [
+        ["▶", "Comment posted", "@marietta_office: “Do you clean offices in Marietta?”"],
+        ["◆", "Keyword match", "Trigger: comment or DM contains cleaning, janitorial, office clean"],
+        ["●", "Find or create contact", "GHL contacts · matched on the TikTok handle"],
+        ["▣", "Tag the lead", "tiktok-lead added, source recorded as TikTok"],
+        ["▤", "Alert the team", "Internal notification so a human can pick it up"],
+        ["✉", "Send the booking link", "Automatic DM with the facility-assessment link"],
+        ["▲", "Open an opportunity", "Pipeline: commercial cleaning · stage: new enquiry"]
+      ],
+      log: [
+        ["0.00s", "trigger", "social.comment.created  platform=tiktok"],
+        ["0.18s", "filter", "body contains \"clean\" → pass"],
+        ["0.36s", "contact", "matched existing contact · 1 record"],
+        ["0.55s", "tag", "tiktok-lead applied"],
+        ["0.74s", "notify", "2 team members alerted"],
+        ["1.02s", "message", "DM sent · booking link included"],
+        ["1.24s", "pipeline", "opportunity created · new enquiry"]
+      ]
+    },
+    reserve: {
+      nodes: [
+        ["▲", "Reservation form submitted", "Deals page · deal TW-014"],
+        ["◆", "Workflow trigger", "Inbound form submission picked up by GHL"],
+        ["▣", "Flip the listing", "Available → Reserved on the deals page"],
+        ["●", "Update the contact", "Tag: reserved · custom field: deal = TW-014"],
+        ["▤", "Notify the deals team", "So nobody re-sells a reserved property"],
+        ["✉", "Confirm to the buyer", "Viewing call link sent from the GHL calendar"]
+      ],
+      log: [
+        ["0.00s", "submit", "deal=TW-014  buyer=contact_8821"],
+        ["0.16s", "workflow", "reservation_received → running"],
+        ["0.41s", "status", "TW-014  available → reserved"],
+        ["0.63s", "contact", "tag reserved · field deal=TW-014"],
+        ["0.88s", "notify", "deals team · 3 recipients"],
+        ["1.10s", "calendar", "viewing link sent"]
+      ]
+    },
+    purchase: {
+      nodes: [
+        ["●", "Stripe payment cleared", "£97.00 · Academy monthly membership"],
+        ["◆", "Match the order", "GHL order form · product: Academy"],
+        ["▣", "Grant course access", "Membership role applied automatically"],
+        ["●", "Tag the buyer", "academy-member · plan=monthly"],
+        ["✉", "Send receipt and login", "Delivered in about four seconds"],
+        ["▤", "Start onboarding", "Seven-day wait, then the welcome sequence"]
+      ],
+      log: [
+        ["0.00s", "payment", "stripe.charge.succeeded  £97.00"],
+        ["0.21s", "order", "matched GHL order · Academy"],
+        ["0.44s", "access", "membership granted · 5 courses"],
+        ["0.66s", "tag", "academy-member applied"],
+        ["0.90s", "email", "receipt + login sent"],
+        ["1.20s", "wait", "7 days → onboarding sequence"]
+      ]
+    },
+    blog: {
+      nodes: [
+        ["▤", "252 posts exported", "Nine years of Wix content, titles and images"],
+        ["◆", "API batch create", "Paged in batches, rate limit respected"],
+        ["●", "Match categories and media", "Every image re-linked to the GHL library"],
+        ["▣", "Queue the calendar", "249 posts scheduled through Feb 2029"],
+        ["▲", "Map the old URLs", "242 redirects: /single-post/* → /post/*"],
+        ["●", "Re-crawl the sitemap", "248 posts live · 275 URLs indexed"]
+      ],
+      log: [
+        ["0.00s", "export", "252 records · wix.csv"],
+        ["0.30s", "api", "batch 1/6 created"],
+        ["0.62s", "api", "batch 6/6 created · 0 duplicates"],
+        ["0.88s", "media", "252 images linked"],
+        ["1.10s", "schedule", "249 posts queued to 2029-02-20"],
+        ["1.34s", "redirects", "242 rules written"],
+        ["1.58s", "sitemap", "248 posts live"]
+      ]
+    }
+  };
+
+  var flowWrap = document.getElementById("flowNodes");
+  var logEl = document.getElementById("flowLog");
+  var statusEl = document.getElementById("runStatus");
+  var logCount = document.getElementById("logCount");
+  var runBtn = document.getElementById("runFlow");
+  var pickBtns = [].slice.call(document.querySelectorAll(".auto-btn"));
+  var flowKey = "tiktok";
+  var timer = null;
+  var token = 0;
+
+  function drawFlow(key) {
+    var f = FLOWS[key];
+    flowWrap.innerHTML = "";
+    f.nodes.forEach(function (n, i) {
+      var row = document.createElement("div");
+      row.className = "flow-node";
+      row.setAttribute("data-i", i);
+      row.innerHTML = '<span class="dot">' + n[0] + '</span>' +
+        '<span class="txt"><span class="t">' + n[1] + '</span><br><span class="s">' + n[2] + '</span></span>';
+      flowWrap.appendChild(row);
+    });
+    logEl.textContent = "Press run to watch the trigger fire.";
+    statusEl.textContent = "idle";
+    logCount.textContent = "0 steps";
+  }
+
+  function resetNodes() {
+    [].slice.call(flowWrap.children).forEach(function (n) {
+      n.classList.remove("is-live", "is-done");
+    });
+  }
+
+  function run() {
+    var myToken = ++token;
+    if (timer) { clearTimeout(timer); }
+    resetNodes();
+    logEl.innerHTML = "";
+    runBtn.disabled = true;
+    statusEl.textContent = "running";
+    var f = FLOWS[flowKey];
+    var i = 0;
+
+    function step() {
+      if (myToken !== token) { return; }
+      if (i >= f.nodes.length) {
+        var nodes = [].slice.call(flowWrap.children);
+        nodes.forEach(function (n) { n.classList.remove("is-live"); n.classList.add("is-done"); });
+        statusEl.textContent = "done · " + f.log[f.log.length - 1][0];
+        runBtn.disabled = false;
+        return;
+      }
+      var nodes2 = [].slice.call(flowWrap.children);
+      nodes2.forEach(function (n, j) { n.classList.toggle("is-live", j === i); });
+      if (i > 0) { nodes2[i - 1].classList.add("is-done"); nodes2[i - 1].classList.remove("is-live"); }
+
+      var row = f.log[i];
+      if (row) {
+        var line = document.createElement("div");
+        line.innerHTML = '<span class="ts">' + row[0] + '</span>  ' + row[1] +
+          '\n  ' + row[2].replace(/</g, "&lt;");
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+        logCount.textContent = (i + 1) + " step" + (i ? "s" : "");
+      }
+      i += 1;
+      timer = setTimeout(step, 420);
+    }
+    step();
+  }
+
+  pickBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      flowKey = b.getAttribute("data-flow");
+      pickBtns.forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      token++;
+      if (timer) { clearTimeout(timer); }
+      runBtn.disabled = false;
+      drawFlow(flowKey);
+    });
+  });
+
+  runBtn.addEventListener("click", run);
+  drawFlow("tiktok");
+})();
+
+</script>
 
 </body>
 </html>
